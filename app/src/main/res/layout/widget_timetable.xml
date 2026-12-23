@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp" android:background="#E6211329">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="РАСПИСАНИЕ" android:textColor="#F3E4FA" android:textStyle="bold" android:textSize="15sp" />
+            <TextView android:id="@+id/group_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="СТГ-УП 11-26" android:textColor="#C9A8D9" android:textSize="10sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/refresh_button" android:layout_width="40dp" android:layout_height="36dp" android:gravity="center" android:text="↻" android:textColor="#F3E4FA" android:textSize="24sp" android:background="#553D285F" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/day_buttons" android:layout_width="match_parent" android:layout_height="34dp" android:layout_marginTop="7dp" android:orientation="horizontal" />
+    <TextView android:id="@+id/day_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="ПОНЕДЕЛЬНИК" android:textColor="#E6C7F5" android:textStyle="bold" android:textSize="11sp" />
+    <LinearLayout android:id="@+id/lessons_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:layout_marginTop="3dp" />
+    <TextView android:id="@+id/footer_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Нажми ↻ для обновления" android:textColor="#B99AC9" android:textSize="9sp" />
+</LinearLayout>

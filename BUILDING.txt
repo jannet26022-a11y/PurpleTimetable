@@ -1,0 +1,10 @@
+This archive contains the Android Studio project source.
+
+To build an APK:
+1. Install Android Studio and Android SDK Platform 35.
+2. Open the PurpleTimetable folder.
+3. Wait for Gradle sync (Gradle 8.11.1 / Android Gradle Plugin 8.9.2).
+4. Build > Build Bundle(s) / APK(s) > Build APK(s).
+
+The resulting debug APK is normally at app/build/outputs/apk/debug/app-debug.apk.
+The project has not been compiled or tested on a device in this environment.

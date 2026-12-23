@@ -1,0 +1,366 @@
+{
+  "group": "СТГ-УП 11-26",
+  "group_id": 63,
+  "days": {
+    "1": {
+      "day": "ПОНЕДЕЛЬНИК",
+      "lessons": [
+        {
+          "slot": 1,
+          "raw": "Литература (304)",
+          "subject": "Литература",
+          "room": "304"
+        },
+        {
+          "slot": 2,
+          "raw": "Литература (304)",
+          "subject": "Литература",
+          "room": "304"
+        },
+        {
+          "slot": 3,
+          "raw": "Русский язык (304)",
+          "subject": "Русский язык",
+          "room": "304"
+        },
+        {
+          "slot": 4,
+          "raw": "Русский язык (304)",
+          "subject": "Русский язык",
+          "room": "304"
+        },
+        {
+          "slot": 5,
+          "raw": "ОБЕД",
+          "subject": "ОБЕД",
+          "room": ""
+        },
+        {
+          "slot": 6,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 7,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 8,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 9,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        }
+      ],
+      "source_url": "https://xn----1-iddzneycrmpn.xn--p1ai/lesson_table_show/?day=1&group_id=63"
+    },
+    "2": {
+      "day": "ВТОРНИК",
+      "lessons": [
+        {
+          "slot": 1,
+          "raw": "Физика (403)",
+          "subject": "Физика",
+          "room": "403"
+        },
+        {
+          "slot": 2,
+          "raw": "Физика (403)",
+          "subject": "Физика",
+          "room": "403"
+        },
+        {
+          "slot": 3,
+          "raw": "Физика (403)",
+          "subject": "Физика",
+          "room": "403"
+        },
+        {
+          "slot": 4,
+          "raw": "Физика (403)",
+          "subject": "Физика",
+          "room": "403"
+        },
+        {
+          "slot": 5,
+          "raw": "ОБЕД",
+          "subject": "ОБЕД",
+          "room": ""
+        },
+        {
+          "slot": 6,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 7,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 8,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 9,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        }
+      ],
+      "source_url": "https://xn----1-iddzneycrmpn.xn--p1ai/lesson_table_show/?day=2&group_id=63"
+    },
+    "3": {
+      "day": "СРЕДА",
+      "lessons": [
+        {
+          "slot": 1,
+          "raw": "Математика (406)",
+          "subject": "Математика",
+          "room": "406"
+        },
+        {
+          "slot": 2,
+          "raw": "Математика (406)",
+          "subject": "Математика",
+          "room": "406"
+        },
+        {
+          "slot": 3,
+          "raw": "Математика (406)",
+          "subject": "Математика",
+          "room": "406"
+        },
+        {
+          "slot": 4,
+          "raw": "Математика (406)",
+          "subject": "Математика",
+          "room": "406"
+        },
+        {
+          "slot": 5,
+          "raw": "ОБЕД",
+          "subject": "ОБЕД",
+          "room": ""
+        },
+        {
+          "slot": 6,
+          "raw": "Русский язык (304)",
+          "subject": "Русский язык",
+          "room": "304"
+        },
+        {
+          "slot": 7,
+          "raw": "Русский язык (304)",
+          "subject": "Русский язык",
+          "room": "304"
+        },
+        {
+          "slot": 8,
+          "raw": "Русский язык (304)",
+          "subject": "Русский язык",
+          "room": "304"
+        },
+        {
+          "slot": 9,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        }
+      ],
+      "source_url": "https://xn----1-iddzneycrmpn.xn--p1ai/lesson_table_show/?day=3&group_id=63"
+    },
+    "4": {
+      "day": "ЧЕТВЕРГ",
+      "lessons": [
+        {
+          "slot": 1,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 2,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 3,
+          "raw": "Физика (403)",
+          "subject": "Физика",
+          "room": "403"
+        },
+        {
+          "slot": 4,
+          "raw": "Физика (403)",
+          "subject": "Физика",
+          "room": "403"
+        },
+        {
+          "slot": 5,
+          "raw": "ОБЕД",
+          "subject": "ОБЕД",
+          "room": ""
+        },
+        {
+          "slot": 6,
+          "raw": "Русский язык (304)",
+          "subject": "Русский язык",
+          "room": "304"
+        },
+        {
+          "slot": 7,
+          "raw": "Ин.язык (308)",
+          "subject": "Ин.язык",
+          "room": "308"
+        },
+        {
+          "slot": 8,
+          "raw": "Ин.язык (308)",
+          "subject": "Ин.язык",
+          "room": "308"
+        },
+        {
+          "slot": 9,
+          "raw": "Русский язык (304)",
+          "subject": "Русский язык",
+          "room": "304"
+        }
+      ],
+      "source_url": "https://xn----1-iddzneycrmpn.xn--p1ai/lesson_table_show/?day=4&group_id=63"
+    },
+    "5": {
+      "day": "ПЯТНИЦА",
+      "lessons": [
+        {
+          "slot": 1,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 2,
+          "raw": "Информатика (204)",
+          "subject": "Информатика",
+          "room": "204"
+        },
+        {
+          "slot": 3,
+          "raw": "Математика (406)",
+          "subject": "Математика",
+          "room": "406"
+        },
+        {
+          "slot": 4,
+          "raw": "Математика (406)",
+          "subject": "Математика",
+          "room": "406"
+        },
+        {
+          "slot": 5,
+          "raw": "ОБЕД",
+          "subject": "ОБЕД",
+          "room": ""
+        },
+        {
+          "slot": 6,
+          "raw": "Физика (403)",
+          "subject": "Физика",
+          "room": "403"
+        },
+        {
+          "slot": 7,
+          "raw": "География (201)",
+          "subject": "География",
+          "room": "201"
+        },
+        {
+          "slot": 8,
+          "raw": "География (201)",
+          "subject": "География",
+          "room": "201"
+        },
+        {
+          "slot": 9,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        }
+      ],
+      "source_url": "https://xn----1-iddzneycrmpn.xn--p1ai/lesson_table_show/?day=5&group_id=63"
+    },
+    "6": {
+      "day": "СУББОТА",
+      "lessons": [
+        {
+          "slot": 1,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        },
+        {
+          "slot": 2,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        },
+        {
+          "slot": 3,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        },
+        {
+          "slot": 4,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        },
+        {
+          "slot": 5,
+          "raw": "ОБЕД",
+          "subject": "ОБЕД",
+          "room": ""
+        },
+        {
+          "slot": 6,
+          "raw": "ОБЕД",
+          "subject": "ОБЕД",
+          "room": ""
+        },
+        {
+          "slot": 7,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        },
+        {
+          "slot": 8,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        },
+        {
+          "slot": 9,
+          "raw": "-",
+          "subject": "",
+          "room": ""
+        }
+      ],
+      "source_url": "https://xn----1-iddzneycrmpn.xn--p1ai/lesson_table_show/?day=6&group_id=63"
+    }
+  }
+}
