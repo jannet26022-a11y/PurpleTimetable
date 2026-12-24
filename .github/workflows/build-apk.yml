@@ -6,7 +6,7 @@ on:
     branches: [ main ]
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -40,3 +40,16 @@ jobs:
           name: PurpleTimetable-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Publish APK to apk-latest branch
+        run: |
+          set -e
+          mkdir -p /tmp/apk-publish
+          cp app/build/outputs/apk/debug/app-debug.apk /tmp/apk-publish/app-debug.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan apk-latest
+          git rm -rf . > /dev/null 2>&1 || true
+          cp /tmp/apk-publish/app-debug.apk app-debug.apk
+          git add app-debug.apk
+          git commit -m "Latest built APK ($(date -u +%Y-%m-%dT%H:%M:%SZ)) from ${GITHUB_SHA}"
+          git push -f origin HEAD:apk-latest
