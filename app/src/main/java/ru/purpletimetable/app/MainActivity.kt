@@ -1,16 +1,16 @@
 package ru.purpletimetable.app
 
 import android.app.Activity
-import android.os.Bundle
+import android.app.AlertDialog
 import android.graphics.Color
-import android.view.Gravity
+import android.os.Bundle
+import android.text.InputType
 import android.widget.Button
+import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
@@ -19,12 +19,15 @@ class MainActivity : Activity() {
     private val pale = Color.rgb(243, 228, 250)
     private lateinit var root: LinearLayout
     private var selectedDay = 1
+    private val dayShortNames = listOf("", "ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val prefs = getSharedPreferences("timetable", 0)
         selectedDay = prefs.getInt("day", 1)
         root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(22, 28, 22, 24); setBackgroundColor(bg) }
-        setContentView(root)
+        val scroll = ScrollView(this).apply { addView(root) }
+        setContentView(scroll)
         val title = TextView(this).apply { text = "PURPLE TIMETABLE"; textSize = 23f; setTextColor(pale); setTypeface(null, 1) }
         root.addView(title)
         root.addView(TextView(this).apply { text = "СТГ-УП 11-26 · расписание колледжа"; textSize = 13f; setTextColor(Color.rgb(195, 160, 211)) })
@@ -56,8 +59,19 @@ class MainActivity : Activity() {
         root.addView(refresh)
         val content = TextView(this).apply { textSize = 14f; setTextColor(pale); setPadding(0, 14, 0, 0); tag = "content" }
         root.addView(content)
+
+        val notesHeader = TextView(this).apply { text = "Заметки (ДЗ)"; textSize = 16f; setTextColor(pale); setPadding(0, 24, 0, 8) }
+        root.addView(notesHeader)
+        root.addView(TextView(this).apply { text = "Выбери пару из списка и напиши к ней заметку — она появится и тут, и в расписании, и в виджете «Заметки»."; textSize = 11f; setTextColor(Color.rgb(195, 160, 211)); setPadding(0, 0, 0, 8) })
+        val addNoteButton = Button(this).apply { text = "+ Заметка к паре"; setOnClickListener { showLessonPicker() } }
+        root.addView(addNoteButton)
+        val notesContent = TextView(this).apply { textSize = 13f; setTextColor(pale); setPadding(0, 12, 0, 0); tag = "notesContent" }
+        root.addView(notesContent)
+
         renderDay()
+        renderNotes()
     }
+
     private fun renderDay() {
         val content = root.findViewWithTag<TextView>("content") ?: return
         val data = TimetableData.all(this)[selectedDay] ?: return
@@ -73,8 +87,57 @@ class MainActivity : Activity() {
             val time = times.getOrNull(starts[lesson.slot] ?: 0) ?: ("" to "")
             out.append("${time.first}–${time.second}   ${lesson.subject}")
             if (lesson.room.isNotBlank()) out.append(" · каб. ${lesson.room}")
+            val note = NotesData.get(this, selectedDay, lesson.slot)
+            if (note != null) out.append("\n      📝 ДЗ: ${note.text}")
             out.append("\n\n")
         }
         content.text = out.toString()
+    }
+
+    private fun renderNotes() {
+        val view = root.findViewWithTag<TextView>("notesContent") ?: return
+        val notes = NotesData.all(this).values.sortedWith(compareBy({ it.day }, { it.slot }))
+        if (notes.isEmpty()) { view.text = "Пока нет заметок."; return }
+        val out = StringBuilder()
+        notes.forEach { n -> out.append("${dayShortNames.getOrElse(n.day) { "" }} · ${n.subject}\n${n.text}\n\n") }
+        view.text = out.toString()
+    }
+
+    private fun showLessonPicker() {
+        val lessons = NotesData.pickableLessons(this)
+        if (lessons.isEmpty()) { Toast.makeText(this, "Нет пар в расписании", Toast.LENGTH_SHORT).show(); return }
+        val labels = lessons.map { l ->
+            "${dayShortNames.getOrElse(l.day) { "" }} · ${l.subject}" + (if (l.room.isNotBlank()) " (${l.room})" else "")
+        }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle("Выбери пару")
+            .setItems(labels) { _, which -> showNoteEditor(lessons[which]) }
+            .setNegativeButton("Отмена", null)
+            .show()
+    }
+
+    private fun showNoteEditor(lesson: PickableLesson) {
+        val existing = NotesData.get(this, lesson.day, lesson.slot)
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+            setText(existing?.text ?: "")
+            setPadding(24, 24, 24, 24)
+            minLines = 3
+            setHint("Например: решить №5-10, читать §12")
+        }
+        fun saveAndRefresh(text: String) {
+            NotesData.set(this, lesson.day, lesson.slot, lesson.subject, text)
+            renderDay(); renderNotes()
+            TimetableWidget.updateAll(this); NotesWidget.updateAll(this)
+        }
+        val builder = AlertDialog.Builder(this)
+            .setTitle("${dayShortNames.getOrElse(lesson.day) { "" }} · ${lesson.subject}")
+            .setView(input)
+            .setPositiveButton("Сохранить") { _, _ -> saveAndRefresh(input.text.toString()) }
+            .setNegativeButton("Отмена", null)
+        if (existing != null) {
+            builder.setNeutralButton("Удалить") { _, _ -> saveAndRefresh("") }
+        }
+        builder.show()
     }
 }

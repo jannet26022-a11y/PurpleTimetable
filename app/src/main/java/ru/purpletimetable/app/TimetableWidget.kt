@@ -89,7 +89,9 @@ class TimetableWidget : AppWidgetProvider() {
                 val title = if (first.subject == "ОБЕД") "ОБЕД" else first.subject
                 val time = if (times.first.isBlank()) "" else "${times.first}–${times.second}"
                 val room = if (first.room.isBlank()) "" else " · ${first.room}"
-                row.setTextViewText(android.R.id.text1, "$title$room")
+                val note = NotesData.get(context, day, first.slot)
+                val noteSuffix = note?.let { " · 📝 " + (if (it.text.length > 28) it.text.take(27) + "…" else it.text) } ?: ""
+                row.setTextViewText(android.R.id.text1, "$title$room$noteSuffix")
                 row.setTextViewText(android.R.id.text2, "$time  $state")
                 row.setTextColor(android.R.id.text1, Color.rgb(244, 228, 250))
                 row.setTextColor(android.R.id.text2, if (state.isNotBlank()) Color.rgb(221, 168, 245) else Color.rgb(190, 160, 205))
