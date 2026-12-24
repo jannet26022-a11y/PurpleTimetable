@@ -22,12 +22,18 @@ jobs:
           java-version: '21'
       - name: Install Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The action's default package list ("tools platform-tools") includes the
+          # legacy "tools" package, which Google removed from the SDK repository —
+          # that made this step fail immediately. Ask for what the build actually
+          # needs instead.
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --stacktrace
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
